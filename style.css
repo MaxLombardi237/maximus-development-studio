@@ -33,3 +33,6 @@ dialog{background:var(--panel);color:var(--text);border:1px solid #6551a8;border
 .gallery-item:hover{border-color:#be41f6}
 .search:focus-within{outline:2px solid #11e6ff;outline-offset:2px}
 .search input::placeholder{color:#b9c3e3;opacity:1}
+
+/* PayPal: original scannable QR image, framed without changing pixels. */
+.paypal-qr{width:min(100%,360px);margin:14px auto 10px;background:#fff;border-radius:8px;overflow:hidden}.paypal-qr img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;object-position:center 45%}.paypal-handle{align-self:center;color:var(--text);font-size:15px}.support-payment small{line-height:1.55}
