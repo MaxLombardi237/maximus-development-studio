@@ -70,7 +70,7 @@ const railShots={
 };
 const railCopy=[
   [
-    "MAXIMUS TRAIN SIMULATOR ITALIA è un ambizioso progetto indipendente dedicato alla simulazione ferroviaria italiana, sviluppato da MAXIMUS DEVELOPMENT STUDIO.",
+    "MAXIMUS TRAIN SIMULATOR ITALIA è un ambizioso progetto indipendente dedicato alla simulazione ferroviaria italiana, sviluppato da MAXLOMAX237 DEVELOPMENT STUDIO.",
     "L'obiettivo è ricostruire il territorio italiano in scala geografica 1:1, utilizzando dati geografici reali, infrastrutture ferroviarie, stazioni, città, campagne, montagne e corsi d'acqua.",
     "La prima grande area di sviluppo è la Lombardia, con particolare attenzione alla rete ferroviaria di Milano e ai collegamenti regionali.",
     "Il progetto nasce per offrire un'esperienza ferroviaria immersiva, nella quale il giocatore possa esplorare liberamente il territorio oppure condurre servizi ferroviari basati sugli orari ufficiali.",
@@ -80,7 +80,7 @@ const railCopy=[
     "Questo è soltanto l'inizio di un viaggio attraverso le ferrovie italiane."
   ],
   [
-    "MAXIMUS TRAIN SIMULATOR ITALIA is an ambitious independent railway simulation project developed by MAXIMUS DEVELOPMENT STUDIO.",
+    "MAXIMUS TRAIN SIMULATOR ITALIA is an ambitious independent railway simulation project developed by MAXLOMAX237 DEVELOPMENT STUDIO.",
     "Its goal is to recreate Italy at a real-world 1:1 geographical scale, using authentic geographical data, railway infrastructure, stations, cities, countryside, mountains and waterways.",
     "The first major development area is Lombardy, with particular attention to Milan's railway network and regional connections.",
     "The project aims to deliver an immersive railway experience, allowing players to freely explore the world or operate railway services based on official timetables.",
@@ -133,5 +133,5 @@ function renderRail(){
     </div>
     <h3>${en?'From the simulator':'Dal simulatore'} · V11</h3>
     <div class="gallery-grid">${keys.slice(1).map(galleryButton).join('')}</div>
-    <p class="rail-meta"><strong>Developed by MAXIMUS DEVELOPMENT STUDIO</strong><span>Godot Engine 4 · Blender</span></p>`;
+    <p class="rail-meta"><strong>Developed by MAXLOMAX237 DEVELOPMENT STUDIO</strong><span>Godot Engine 4 · Blender</span></p>`;
 }
