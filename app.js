@@ -61,7 +61,7 @@ PROJECTS.push(
 let lang="it",filter="all",activeProject=null,lightKeys=[],lightIndex=0;
 const $=s=>document.querySelector(s),t=key=>I[lang][key]||key,platform=p=>({dirt:"Dirt Town",ets:"Euro Truck Simulator 2",games:"MAXIMUS Games",ac:"Assetto Corsa",acc:"Assetto Corsa Competizione"})[p.game];
 const safe=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-function imageMarkup(k){const p=pics[k];return '<img loading="lazy" src="'+p.src+'" alt="'+safe(p[lang])+'" class="'+(p.portrait?"portrait":"")+'">'}
+function imageMarkup(k){const p=pics[k]||railShots[k];return '<img loading="lazy" src="'+p.src+'" alt="'+safe(p[lang])+'" class="'+(p.portrait?"portrait":"")+'">'}
 function coverMarkup(p){return p.cover?imageMarkup(p.cover):'<div class="placeholder"><strong>'+safe(p.monogram||p.name)+'</strong><span>'+safe(t("archive"))+'</span></div>'}
 function statusMarkup(p){return '<span class="status '+(p.status==="development"?"work":(p.status==="planned"||p.status==="concept")?"future":"")+'">'+safe(t(p.status))+'</span>'}
 function linkMarkup(p,allowZip=true){let key=p.id==="lowbed"?"actros":p.id;let direct=ITEM_URLS[key];let links="";
@@ -71,9 +71,9 @@ else if(p.game==="ets")links+='<a class="button secondary" href="'+LINKS.ets+'" 
 else if(p.game==="ac"||p.game==="acc")links+='<a class="button secondary" href="'+LINKS[p.game]+'" target="_blank" rel="noopener noreferrer">'+t("openGame")+'</a>';
 if(allowZip&&p.zip)links+='<a class="button primary" href="'+p.zip+'" download="MAXIMUS_APE_80_V1.0.zip">'+t("zip")+'</a>';
 return links}
-function galleryButton(k){return '<button class="gallery-item" data-image="'+k+'">'+imageMarkup(k)+'<span>'+safe(pics[k][lang])+'</span></button>'}
+function galleryButton(k){return '<button class="gallery-item" data-image="'+k+'">'+imageMarkup(k)+'<span>'+safe((pics[k]||railShots[k])[lang])+'</span></button>'}
 function render(){
-document.documentElement.lang=lang;
+document.documentElement.lang=lang;renderRail();
 document.querySelectorAll("[data-i]").forEach(el=>{el.textContent=t(el.dataset.i)});
 document.querySelectorAll("[data-placeholder]").forEach(el=>el.placeholder=t(el.dataset.placeholder));
 $("#searchBox").setAttribute("aria-label",t("search"));
@@ -94,8 +94,8 @@ function renderDetail(p){
 $("#dialogContent").innerHTML='<div class="modal-cover">'+coverMarkup(p)+'</div><div class="modal-content">'+statusMarkup(p)+'<div class="card-meta">'+safe(platform(p))+' · '+safe(p.edition)+'</div><h2 id="modalTitle">'+safe(p.name)+'</h2><p>'+safe(p[lang])+'</p><h3>'+t("specs")+'</h3><ul>'+p.features[lang].map(x=>'<li>'+safe(x)+'</li>').join("")+'</ul>'+(p.note?'<p class="modal-note">'+safe(t(p.note))+'</p>':"")+'<div class="actions">'+linkMarkup(p)+'</div>'+(!ITEM_URLS[p.id]&&p.game==="dirt"?'<p>'+t("missingLink")+'</p>':p.game!=="dirt"?'<p>'+t("pending")+'</p>':"")+(p.zip?'<p>'+t("zipNote")+'</p>':"")+'<h3>'+t("projectGallery")+'</h3>'+(p.gallery?'<div class="modal-gallery">'+p.gallery.map(galleryButton).join("")+'</div>':'<p>'+t("noGallery")+'</p>')+'</div>';
 }
 function showProject(id){const p=PROJECTS.find(x=>x.id===id);if(!p)return;activeProject=p;renderDetail(p);if(!$("#detail").open)$("#detail").showModal();$("#detail").scrollTop=0;}
-function showLight(k){lightKeys=activeProject&&$("#detail").open?activeProject.gallery||[k]:Object.keys(pics);lightIndex=Math.max(0,lightKeys.indexOf(k));renderLight();if(!$("#lightbox").open)$("#lightbox").showModal()}
-function renderLight(){let p=pics[lightKeys[lightIndex]];if(!p)return;$("#lightImg").src=p.src;$("#lightImg").alt=p[lang];$("#lightCaption").textContent=p[lang]+" · "+(lightIndex+1)+"/"+lightKeys.length}
+function showLight(k){lightKeys=railShots[k]?Object.keys(railShots):activeProject&&$("#detail").open?activeProject.gallery||[k]:Object.keys(pics);lightIndex=Math.max(0,lightKeys.indexOf(k));renderLight();if(!$("#lightbox").open)$("#lightbox").showModal()}
+function renderLight(){$("#lightbox").classList.toggle("rail-full",!!railShots[lightKeys[lightIndex]]);let p=pics[lightKeys[lightIndex]]||railShots[lightKeys[lightIndex]];if(!p)return;$("#lightImg").src=p.src;$("#lightImg").alt=p[lang];$("#lightCaption").textContent=p[lang]+" · "+(lightIndex+1)+"/"+lightKeys.length}
 function moveLight(delta){lightIndex=(lightIndex+delta+lightKeys.length)%lightKeys.length;renderLight()}
 document.addEventListener("click",e=>{const el=e.target.closest("[data-filter],[data-project],[data-image]");if(!el)return;if(el.dataset.filter){filter=el.dataset.filter;$("#searchBox").value="";render();$("#navigation").classList.remove("open");$("#menuToggle").setAttribute("aria-expanded","false")}else if(el.dataset.project)showProject(el.dataset.project);else if(el.dataset.image)showLight(el.dataset.image)});
 $("#itBtn").addEventListener("click",()=>{lang="it";render()});

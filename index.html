@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MAXIMUS Development Studio — Mods & Games</title>
 <meta name="description" content="MAXIMUS Development Studio — Mod per Dirt Town, veicoli industriali, ferrovie e simulatori originali.">
-<link rel="icon" href="assets/logo.webp"><link rel="stylesheet" href="style.css?v=paypal1">
+<link rel="icon" href="assets/logo.webp"><link rel="stylesheet" href="style.css?v=rail11">
 </head>
 <body>
 <a class="skip" href="#catalogo" data-i="skip">Vai al catalogo</a>
@@ -12,7 +12,7 @@
 <a class="brand" href="#home" aria-label="MAXIMUS Development Studio"><img src="assets/logo.webp" alt="Logo MaxLombardi237"><span><strong>MAXIMUS<span class="red">.</span></strong><small>DEVELOPMENT STUDIO</small></span></a>
 <button id="menuToggle" class="menu-toggle" aria-expanded="false" aria-controls="navigation" aria-label="Menu">☰</button>
 <nav id="navigation" aria-label="Navigazione">
-<a href="#home" data-i="home">Home</a><a href="#catalogo" data-filter="dirt">Dirt Town</a><a href="#catalogo" data-filter="ets">ETS2</a><a href="#catalogo" data-filter="racing" data-i="racing">Sim racing</a><a href="#catalogo" data-filter="games" data-i="games">Giochi</a><a href="#galleria" data-i="gallery">Galleria</a><a href="#download" data-i="downloads">Download</a><a href="#community">Discord</a><a href="#donazioni" data-i="donations">Donazioni</a>
+<a href="#home" data-i="home">Home</a><a href="#catalogo" data-filter="dirt">Dirt Town</a><a href="#catalogo" data-filter="ets">ETS2</a><a href="#catalogo" data-filter="racing" data-i="racing">Sim racing</a><a href="#catalogo" data-filter="games" data-i="games">Giochi</a><a href="#train-simulator-italia">Train Simulator</a><a href="#galleria" data-i="gallery">Galleria</a><a href="#download" data-i="downloads">Download</a><a href="#community">Discord</a><a href="#donazioni" data-i="donations">Donazioni</a>
 </nav>
 <div class="languages" role="group" aria-label="Lingua / Language"><button id="itBtn" aria-pressed="true">IT</button><button id="enBtn" aria-pressed="false">EN</button></div>
 </div></header>
@@ -36,6 +36,7 @@
 <div id="projectGrid" class="project-grid" aria-live="polite"></div>
 <p class="empty" id="empty" hidden data-i="empty">Nessun progetto corrispondente. Prova un'altra ricerca.</p>
 </section>
+<section class="wrap section" id="train-simulator-italia" aria-label="MAXIMUS Train Simulator Italia"></section>
 <section class="feature" id="in-evidenza"><div class="wrap feature-inner"><div class="feature-photo"><img src="assets/actros-interior.webp" alt="Plancia e volante dell'Actros modellati in Blender" loading="lazy"></div><div class="feature-copy"><div class="eyebrow"><span class="line"></span><span data-i="engineering">DIETRO IL VOLANTE</span></div><h2 data-i="featureTitle">Non solo carrozzeria.</h2><p data-i="featureCopy">La cabina GigaSpace dell’Actros è stata ricostruita da riferimenti fotografici, con plancia, strumentazione, volante, sedili e cuccetta. Il modello MASTER resta preservato per una futura conversione ETS2.</p><div class="spec-row"><div><strong>625</strong><small>CV / HP</small></div><div><strong>6×4</strong><small data-i="drive">Trazione</small></div><div><strong>31,5 t</strong><small data-i="testedLoad">Carico provato</small></div></div><button class="button primary" data-project="actros" data-i="viewSpecs">Vedi scheda completa</button></div></div></section>
 <section class="wrap section" id="galleria"><div class="section-head"><div><div class="eyebrow"><span class="line"></span><span data-i="screens">DALLO STUDIO</span></div><h2 data-i="gallery">Galleria</h2></div><p data-i="gallerySub">Render di sviluppo, immagini promozionali e prove reali dei nostri progetti.</p></div><div id="galleryGrid" class="gallery-grid"></div></section>
 <section class="downloads-section" id="download"><div class="wrap section"><div class="section-head"><div><div class="eyebrow"><span class="line"></span>STEAM WORKSHOP</div><h2 data-i="downloads">Download</h2></div><p data-i="downloadSub">La distribuzione delle mod passa dal Workshop. Le schede senza URL diretto sono in attesa di conferma.</p></div><div id="downloadList" class="download-list"></div><div class="download-note" data-i="previewNote">L’Actros V1.0 è collaudato sulla beta staging5: compatibilità con la versione stabile non verificata. Un lieve tremolio occasionale in sosta resta noto.</div></div></section>
@@ -45,5 +46,5 @@
 <footer><div class="wrap footer-inner"><div class="footer-brand"><strong>MAXIMUS<span class="red">.</span></strong><span>DEVELOPMENT STUDIO</span></div><p data-i="independent">Progetto amatoriale indipendente, non affiliato ai produttori dei giochi o dei veicoli citati. Marchi dei rispettivi titolari.</p><a href="#home" data-i="backTop">Torna in alto ↑</a></div></footer>
 <dialog id="detail" aria-labelledby="modalTitle"><div class="dialog-shell"><button class="close" id="closeDetail" aria-label="Chiudi / Close">×</button><div id="dialogContent"></div></div></dialog>
 <dialog id="lightbox" aria-label="Galleria immagini"><div class="lightbox-shell"><button class="close" id="closeLightbox" aria-label="Chiudi / Close">×</button><img id="lightImg" alt=""><div class="light-controls"><button id="prevImage" aria-label="Precedente / Previous">‹</button><div id="lightCaption"></div><button id="nextImage" aria-label="Successiva / Next">›</button></div></div></dialog>
-<script src="app.js?v=paypal2"></script>
+<script src="v11.js"></script><script src="app.js?v=rail11"></script>
 </body></html>
